@@ -12,10 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Firebase PNV Example',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.deepOrange,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.deepOrange, useMaterial3: true),
       home: const PnvDemoPage(),
     );
   }
@@ -53,19 +50,19 @@ class _PnvDemoPageState extends State<PnvDemoPage> {
   }
 
   Future<void> _enableTestSession() => _run(() async {
-        await _fpnv.enableTestSession(_testNumberIdController.text.trim());
-        setState(() => _testSessionEnabled = true);
-      });
+    await _fpnv.enableTestSession(_testNumberIdController.text.trim());
+    setState(() => _testSessionEnabled = true);
+  });
 
   Future<void> _checkSupport() => _run(() async {
-        final results = await _fpnv.getVerificationSupportInfo();
-        setState(() => _supportResults = results);
-      });
+    final results = await _fpnv.getVerificationSupportInfo();
+    setState(() => _supportResults = results);
+  });
 
   Future<void> _verify() => _run(() async {
-        final result = await _fpnv.getVerifiedPhoneNumber();
-        setState(() => _verificationResult = result);
-      });
+    final result = await _fpnv.getVerifiedPhoneNumber();
+    setState(() => _verificationResult = result);
+  });
 
   @override
   void dispose() {
